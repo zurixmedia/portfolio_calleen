@@ -753,8 +753,32 @@ footer .social-links {
   }
 
   .promotion-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.48fr);
-    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .promotion-card__cover {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .promotion-card__analytics {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .promotion-card__copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+  }
+
+  .promotion-card__copy p {
+    margin-inline: auto;
   }
 
   .video-modal {
@@ -788,7 +812,7 @@ footer .social-links {
   }
 
   .promotion-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.48fr);
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 }
