@@ -1,8 +1,8 @@
-# CALLEEN AGBAII — TROFIE PORTFOLIO
+# CALLEEN AGBAI — TROFIE PORTFOLIO
 
 ## Purpose
 
-This is a personal portfolio for Calleen Agbaii,
+This is a personal portfolio for Calleen Agbai,
 a video editor and content creator operating under the
 creative name Trofie.
 

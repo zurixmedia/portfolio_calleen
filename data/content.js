@@ -1,5 +1,5 @@
 export const siteContent = {
-  name: "Calleen Agbaii",
+  name: "Calleen Agbai",
   creatorName: "Trofie",
   role: "Video Editor · Content Creator",
   tagline:

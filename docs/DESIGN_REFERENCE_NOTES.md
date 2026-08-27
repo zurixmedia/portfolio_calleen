@@ -18,11 +18,11 @@ The reference is a very tall, single-page portfolio on a nearly black background
 
 ## Header and Navigation
 
-The header places the name `CALLEEN AGBAII` at the upper left, with `TROFIE` in yellow italic display text beside it. Navigation sits on the upper right and includes Work, Process, About, Journey, and Contact. Work is the active item, marked by a short yellow underline.
+The header places the name `CALLEEN AGBAI` at the upper left, with `TROFIE` in yellow italic display text beside it. Navigation sits on the upper right and includes Work, Process, About, Journey, and Contact. Work is the active item, marked by a short yellow underline.
 
-## Hero
+### 2. Hero Section
 
-The hero is a two-column composition. The left side contains a yellow `Hello, I'm` eyebrow, a very large two-line `Calleen Agbaii` heading, the yellow italic name `Trofie`, the role `VIDEO EDITOR • CONTENT CREATOR`, a short introductory paragraph, social links, and an outlined `VIEW MY WORK` button. The right side contains a large rounded-corner portrait image with a dark overlay and a centered play/showreel treatment.
+The hero is a two-column composition. The left side contains a yellow `Hello, I'm` eyebrow, a very large two-line `Calleen Agbai` heading, the yellow italic name `Trofie`, the role `VIDEO EDITOR • CONTENT CREATOR`, a short introductory paragraph, social links, and an outlined `VIEW MY WORK` button. The right side contains a large rounded-corner portrait image with a dark overlay and a centered play/showreel treatment.
 
 For this project, the supplied hero asset is static. The visible play/showreel treatment in the reference conflicts with the current content rule and must not be placed over `assets/images/hero/hero-image.png`. The missing showreel asset is also not a reason to invent one.
 

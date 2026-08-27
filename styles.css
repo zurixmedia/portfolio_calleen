@@ -605,13 +605,18 @@ footer#contact,
   font-weight: 300;
 }
 
+.connect-visual {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
 .connect-visual img {
   width: 100%;
   max-width: 420px;
-  height: 440px;
+  height: 460px;
   object-fit: cover;
   border-radius: 4px;
-  margin-inline: auto;
   display: block;
 }
 
