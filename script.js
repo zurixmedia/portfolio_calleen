@@ -22,6 +22,28 @@ function loadVideo(video) {
   return video;
 }
 
+function playWhenReady(video, onFailure) {
+  let attempts = 0;
+  let failed = false;
+
+  const play = () => {
+    if (failed || video.paused === false) return;
+    if (video.readyState < 2) {
+      if (attempts++ < 5) window.setTimeout(play, 120);
+      return;
+    }
+    video.play().catch((error) => {
+      failed = true;
+      onFailure(error);
+    });
+  };
+
+  video.addEventListener("loadeddata", play, { once: true });
+  video.addEventListener("canplay", play, { once: true });
+  if (video.readyState < 2) video.load();
+  play();
+}
+
 function stopPreview() {
   if (!activePreview) return;
 
@@ -46,7 +68,7 @@ function startPreview(card) {
   if (isTouchInteraction) video.controls = true;
   activePreview = card;
   card.classList.add("is-previewing");
-  video.play().catch(() => {
+  playWhenReady(video, () => {
     card.classList.remove("is-previewing");
     if (activePreview === card) activePreview = null;
   });
@@ -85,7 +107,7 @@ function openModal(card) {
   document.body.append(modal);
   document.body.classList.add("modal-open");
   modal.querySelector(".video-modal__close").focus();
-  modalVideo.play().catch(() => {});
+  playWhenReady(modalVideo, () => {});
 
   modal.addEventListener("click", (event) => {
     if (
@@ -99,7 +121,7 @@ function openModal(card) {
 
 cards.forEach((card) => {
   const video = getVideo(card);
-  video.dataset.source = video.src;
+  video.dataset.source = video.dataset.source || video.getAttribute("src");
   video.removeAttribute("src");
   video.load();
   card.addEventListener("pointerdown", (event) => {

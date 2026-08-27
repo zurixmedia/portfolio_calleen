@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calleen Agbaii, also known as Trofie, is a video editor and content creator."
+    />
     <title>Calleen Agbaii | Trofie</title>
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="script.js"></script>
@@ -42,6 +46,9 @@
         <img
           class="hero__image"
           src="assets/images/hero/hero-image.png"
+          width="2003"
+          height="1731"
+          fetchpriority="high"
           alt="Calleen Agbaii"
         />
       </section>
@@ -63,6 +70,10 @@
             <h3>01 Raw Footage</h3>
             <img
               src="assets/images/process/01-raw-footage.jpeg"
+              width="1080"
+              height="616"
+              loading="lazy"
+              decoding="async"
               alt="Editing process step 01: raw footage"
             />
           </li>
@@ -70,6 +81,10 @@
             <h3>02 Cut &amp; Arrange</h3>
             <img
               src="assets/images/process/02-cut-arrange.jpeg"
+              width="540"
+              height="368"
+              loading="lazy"
+              decoding="async"
               alt="Editing process step 02: cut and arrange"
             />
           </li>
@@ -77,6 +92,10 @@
             <h3>03 Sound &amp; Effects</h3>
             <img
               src="assets/images/process/03-sound-effects.jpeg"
+              width="695"
+              height="556"
+              loading="lazy"
+              decoding="async"
               alt="Editing process step 03: sound and effects"
             />
           </li>
@@ -84,6 +103,10 @@
             <h3>04 Text &amp; Graphics</h3>
             <img
               src="assets/images/process/04-text-graphics.jpeg"
+              width="540"
+              height="423"
+              loading="lazy"
+              decoding="async"
               alt="Editing process step 04: text and graphics"
             />
           </li>
@@ -91,6 +114,10 @@
             <h3>05 Final Edit</h3>
             <img
               src="assets/images/process/05-final-edit.jpeg"
+              width="735"
+              height="585"
+              loading="lazy"
+              decoding="async"
               alt="Editing process step 05: final edit"
             />
           </li>
@@ -141,10 +168,14 @@
             <div class="media-card__visual">
               <img
                 src="assets/images/selected-work/midnight-enigma-poster.png"
+                width="952"
+                height="538"
+                loading="lazy"
+                decoding="async"
                 alt="The Midnight Enigma poster"
               /><video
                 class="media-card__video"
-                src="assets/videos/selected-work/midnight-enigma.mp4"
+                data-source="assets/videos/selected-work/midnight-enigma.mp4"
                 poster="assets/images/selected-work/midnight-enigma-poster.png"
                 preload="none"
                 playsinline
@@ -164,10 +195,14 @@
             <div class="media-card__visual">
               <img
                 src="assets/images/selected-work/focus-on-the-mission-poster.png"
+                width="950"
+                height="538"
+                loading="lazy"
+                decoding="async"
                 alt="Focus on the Mission poster"
               /><video
                 class="media-card__video"
-                src="assets/videos/selected-work/focus-on-the-mission.mp4"
+                data-source="assets/videos/selected-work/focus-on-the-mission.mp4"
                 poster="assets/images/selected-work/focus-on-the-mission-poster.png"
                 preload="none"
                 playsinline
@@ -187,10 +222,14 @@
             <div class="media-card__visual">
               <img
                 src="assets/images/selected-work/shadows-of-dusk-poster.png"
+                width="953"
+                height="537"
+                loading="lazy"
+                decoding="async"
                 alt="Shadows of Dusk poster"
               /><video
                 class="media-card__video"
-                src="assets/videos/selected-work/shadows-of-dusk.mp4"
+                data-source="assets/videos/selected-work/shadows-of-dusk.mp4"
                 poster="assets/images/selected-work/shadows-of-dusk-poster.png"
                 preload="none"
                 playsinline
@@ -226,6 +265,10 @@
               <div class="media-card__visual">
                 <img
                   src="assets/images/creator-content/creator-01.png"
+                  width="417"
+                  height="563"
+                  loading="lazy"
+                  decoding="async"
                   alt="Creator content 01 poster"
                 /><video
                   class="media-card__video"
@@ -247,6 +290,10 @@
               <div class="media-card__visual">
                 <img
                   src="assets/images/creator-content/creator-02.png"
+                  width="418"
+                  height="468"
+                  loading="lazy"
+                  decoding="async"
                   alt="Creator content 02 poster"
                 /><video
                   class="media-card__video"
@@ -268,6 +315,10 @@
               <div class="media-card__visual">
                 <img
                   src="assets/images/creator-content/creator-03.png"
+                  width="413"
+                  height="562"
+                  loading="lazy"
+                  decoding="async"
                   alt="Creator content 03 poster"
                 /><video
                   class="media-card__video"
@@ -289,6 +340,10 @@
               <div class="media-card__visual">
                 <img
                   src="assets/images/creator-content/creator-04.png"
+                  width="416"
+                  height="473"
+                  loading="lazy"
+                  decoding="async"
                   alt="Creator content 04 poster"
                 /><video
                   class="media-card__video"
@@ -310,6 +365,10 @@
               <div class="media-card__visual">
                 <img
                   src="assets/images/creator-content/creator-05.png"
+                  width="417"
+                  height="568"
+                  loading="lazy"
+                  decoding="async"
                   alt="Creator content 05 poster"
                 /><video
                   class="media-card__video"
@@ -342,10 +401,19 @@
             <img
               class="promotion-card__cover"
               src="assets/images/promotion/ayra-heaven-cover.png"
+              width="952"
+              height="540"
+              loading="lazy"
+              decoding="async"
               alt="Ayra Heaven promotion visual"
-            /><img
+            />
+            <img
               class="promotion-card__analytics"
               src="assets/images/promotion/ayra-heaven-analytics.png"
+              width="572"
+              height="1238"
+              loading="lazy"
+              decoding="async"
               alt="Ayra Heaven analytics evidence"
             />
           </article>
@@ -353,10 +421,19 @@
             <img
               class="promotion-card__cover"
               src="assets/images/promotion/ayra-misunderstood-cover.png"
+              width="973"
+              height="970"
+              loading="lazy"
+              decoding="async"
               alt="Ayra Misunderstood promotion visual"
-            /><img
+            />
+            <img
               class="promotion-card__analytics"
               src="assets/images/promotion/ayra-misunderstood-analytics.png"
+              width="678"
+              height="1465"
+              loading="lazy"
+              decoding="async"
               alt="Ayra Misunderstood analytics evidence"
             />
           </article>
