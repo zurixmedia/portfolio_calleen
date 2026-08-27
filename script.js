@@ -11,6 +11,9 @@ const touchQuery = window.matchMedia("(hover: none), (pointer: coarse)");
 let activePreview = null;
 let modal = null;
 
+// Hidden video element used for native fullscreen playback (Selected Work section)
+let fsVideo = null;
+
 function getVideo(card) {
   return card.querySelector("video");
 }
@@ -119,25 +122,105 @@ function openModal(card) {
   });
 }
 
+// Native fullscreen playback for Selected Work cards
+function playFullscreen(card) {
+  stopPreview();
+
+  const cardVideo = getVideo(card);
+  const source = cardVideo.dataset.source || cardVideo.getAttribute("src");
+
+  // Create a dedicated fullscreen video element once
+  if (!fsVideo) {
+    fsVideo = document.createElement("video");
+    fsVideo.controls = true;
+    fsVideo.setAttribute("playsinline", "");
+    Object.assign(fsVideo.style, {
+      position: "fixed",
+      inset: "0",
+      width: "100vw",
+      height: "100vh",
+      background: "#000",
+      zIndex: "9999",
+      display: "none",
+      objectFit: "contain",
+    });
+    document.body.appendChild(fsVideo);
+
+    // When fullscreen exits, pause and hide
+    const onFsChange = () => {
+      const fsEl =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement;
+      if (!fsEl) {
+        fsVideo.pause();
+        fsVideo.style.display = "none";
+        fsVideo.removeAttribute("src");
+        fsVideo.load();
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    document.addEventListener("mozfullscreenchange", onFsChange);
+  }
+
+  fsVideo.src = source;
+  fsVideo.style.display = "block";
+
+  const requestFS =
+    fsVideo.requestFullscreen ||
+    fsVideo.webkitRequestFullscreen ||
+    fsVideo.mozRequestFullScreen;
+
+  const tryPlay = () => {
+    fsVideo.play().catch(() => {});
+  };
+
+  if (requestFS) {
+    requestFS.call(fsVideo).then(() => {
+      tryPlay();
+    }).catch(() => {
+      // Fallback: play without fullscreen if browser blocked it
+      tryPlay();
+    });
+  } else {
+    tryPlay();
+  }
+}
+
 cards.forEach((card) => {
   const video = getVideo(card);
   video.dataset.source = video.dataset.source || video.getAttribute("src");
   video.removeAttribute("src");
   video.load();
+
+  const isSelectedWork = !!card.closest("#work");
+
   card.addEventListener("pointerdown", (event) => {
     card.dataset.pointerType = event.pointerType;
   });
 
-  card.addEventListener("pointerenter", () => {
-    if (!touchQuery.matches) startPreview(card);
-  });
-  card.addEventListener("pointerleave", () => {
-    if (!touchQuery.matches && activePreview === card) stopPreview();
-  });
+  // Hover preview — only for non-selected-work cards on desktop
+  if (!isSelectedWork) {
+    card.addEventListener("pointerenter", () => {
+      if (!touchQuery.matches) startPreview(card);
+    });
+    card.addEventListener("pointerleave", () => {
+      if (!touchQuery.matches && activePreview === card) stopPreview();
+    });
+  }
+
   card.addEventListener("click", (event) => {
     if (event.target.closest("button")) {
       event.preventDefault();
     }
+
+    if (isSelectedWork) {
+      // Selected Work: always go fullscreen immediately on click
+      playFullscreen(card);
+      return;
+    }
+
     const isTouchInteraction =
       touchQuery.matches || card.dataset.pointerType === "touch";
     if (isTouchInteraction && activePreview !== card) {
