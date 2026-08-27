@@ -5,7 +5,7 @@ document.documentElement.dataset.projectCount = projects.length;
 document.documentElement.dataset.creatorName = siteContent.creatorName;
 
 const cards = [...document.querySelectorAll(".media-card")].filter((card) =>
-  card.querySelector("video")
+  card.querySelector("video"),
 );
 const touchQuery = window.matchMedia("(hover: none), (pointer: coarse)");
 let activePreview = null;
@@ -26,7 +26,8 @@ function stopPreview() {
   if (!activePreview) return;
 
   const video = getVideo(activePreview);
-  const isTouchInteraction = touchQuery.matches || activePreview.dataset.pointerType === "touch";
+  const isTouchInteraction =
+    touchQuery.matches || activePreview.dataset.pointerType === "touch";
   video.pause();
   video.currentTime = 0;
   if (isTouchInteraction) video.controls = false;
@@ -38,7 +39,8 @@ function startPreview(card) {
   if (activePreview && activePreview !== card) stopPreview();
 
   const video = loadVideo(getVideo(card));
-  const isTouchInteraction = touchQuery.matches || card.dataset.pointerType === "touch";
+  const isTouchInteraction =
+    touchQuery.matches || card.dataset.pointerType === "touch";
   video.muted = true;
   video.playsInline = true;
   if (isTouchInteraction) video.controls = true;
@@ -114,7 +116,8 @@ cards.forEach((card) => {
     if (event.target.closest("button")) {
       event.preventDefault();
     }
-    const isTouchInteraction = touchQuery.matches || card.dataset.pointerType === "touch";
+    const isTouchInteraction =
+      touchQuery.matches || card.dataset.pointerType === "touch";
     if (isTouchInteraction && activePreview !== card) {
       startPreview(card);
       return;
