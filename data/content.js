@@ -5,8 +5,8 @@ export const siteContent = {
   tagline:
     "I edit short-form videos that tell stories, hold attention and create impact.",
   social: {
-    tiktok: "YOUR_TIKTOK_URL",
-    youtube: "YOUR_YOUTUBE_URL",
-    email: "YOUR_EMAIL",
+    tiktok: "https://www.tiktok.com/@trofie_edits",
+    youtube: "https://www.youtube.com/@Trofie29",
+    email: "trofieedits@gmail.com",
   },
 };
