@@ -236,6 +236,7 @@ footer .social-links a::before {
 
 .hero__image {
   width: 100%;
+  height: auto;
   max-width: 500px;
   margin-inline: auto;
   border-radius: 22px;
